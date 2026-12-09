@@ -5,7 +5,7 @@
 // - 깡냉이 시선 이동 + 클릭 변화 + 말풍선 + 드래그 리빌 + 돋보기(숨은 오브젝트)
 // - CTA: 프로젝트 보기(주요) · 연락하기(보조) · GitHub·메일 아이콘 · SCROLL DOWN (MUI Button / IconButton)
 import { useEffect, useRef, useState } from 'react';
-import { Button, Container, IconButton, Tooltip } from '@mui/material';
+import { Box, Button, Container, IconButton, Tooltip } from '@mui/material';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import MailOutlineRounded from '@mui/icons-material/MailOutlineRounded';
@@ -17,6 +17,7 @@ import aboutMeTheme from './aboutme/theme.js';
 import HiddenObject from './HiddenObject.jsx';
 import Kkangnaengi from './Kkangnaengi.jsx';
 import ScratchReveal from './ScratchReveal.jsx';
+import { useHeroLayout } from './heroLayout.js';
 
 // 클릭할 때마다 표정과 색이 순서대로 바뀝니다. (기획서 4장 #9)
 const STEPS = [
@@ -78,6 +79,9 @@ export default function Hero() {
   const [bounce, setBounce] = useState(0);
   const [look, setLook] = useState({ x: 0, y: 0 });
   const { typed, done } = useTyping(EYEBROW, !calm && !prefersReducedMotion());
+  // 반응형: 화면 크기별 설정값 (heroLayout.js 의 표)
+  const { device, layout: L } = useHeroLayout();
+  const isMobile = device === 'mobile';
 
   // 마우스 방향으로 눈동자 이동 (마우스가 있는 기기에서만)
   useEffect(() => {
@@ -110,7 +114,14 @@ export default function Hero() {
 
   return (
     <ThemeProvider theme={aboutMeTheme}>
-      <section id="hero" className="hero" aria-labelledby="hero-title" data-cursor="scroll">
+      <Box
+        component="section"
+        id="hero"
+        className={`hero hero--${device}`}
+        aria-labelledby="hero-title"
+        data-cursor="scroll"
+        sx={{ pt: L.padTop, pb: L.padBottom, px: L.padX }}
+      >
         {/* 배경: 빛 + 점 패턴 + 도형 */}
         <div className="hero__bg" aria-hidden="true">
           <span className="hero__glow hero__glow--a" />
@@ -126,14 +137,14 @@ export default function Hero() {
         </div>
 
         <Container maxWidth="lg" disableGutters className="hero__inner">
-          <Grid container columnSpacing={{ xs: 0, md: 6 }} rowSpacing={{ xs: 2, md: 0 }} alignItems="center" sx={{ width: '100%' }}>
-            <Grid size={{ xs: 12, md: 7 }} className="hero__copy">
-              <p className="hero__eyebrow" aria-label={EYEBROW}>
+          <Grid container columnSpacing={L.columnGap} rowSpacing={isMobile ? 1 : 0} alignItems="center" sx={{ width: '100%' }}>
+            <Grid size={L.columns[0]} className="hero__copy">
+              <Box component="p" className="hero__eyebrow" aria-label={EYEBROW} sx={L.eyebrow}>
                 <span className="hero__eyebrow-dot" aria-hidden="true" />
                 <span aria-hidden="true">{typed}</span>
                 <span className={`hero__caret ${done ? 'is-done' : ''}`} aria-hidden="true" />
-              </p>
-              <h1 id="hero-title" className="hero__title">
+              </Box>
+              <Box component="h1" id="hero-title" className="hero__title" sx={L.title}>
                 {HERO.lines.map((chunks, i) => (
                   <span key={chunks.join()} className={`hero__line hero__line--${i + 1}`}>
                     {chunks.map((c) => {
@@ -146,16 +157,45 @@ export default function Hero() {
                     })}
                   </span>
                 ))}
-              </h1>
-              <p className="hero__sub">{HERO.sub}</p>
-              <div className="hero__cta">
-                <Button href="#works" className="hero-btn hero-btn--primary" endIcon={<ArrowForwardRounded />} disableElevation data-interactive>
+              </Box>
+              <Box component="p" className="hero__sub" sx={L.sub}>
+                {HERO.sub}
+              </Box>
+              {/* 버튼: 데스크톱·태블릿은 가로, 모바일은 세로 + 전체 너비 */}
+              <Box
+                className="hero__cta"
+                sx={{
+                  flexDirection: L.cta.direction,
+                  alignItems: L.cta.fullWidth ? 'stretch' : 'center',
+                  gap: L.cta.gap,
+                  mt: L.cta.mt,
+                  '& .hero-btn': { minHeight: L.cta.height, fontSize: L.cta.fontSize },
+                }}
+              >
+                <Button
+                  href="#works"
+                  className="hero-btn hero-btn--primary"
+                  endIcon={<ArrowForwardRounded />}
+                  fullWidth={L.cta.fullWidth}
+                  disableElevation
+                  data-interactive
+                >
                   프로젝트 보기
                 </Button>
-                <Button href="#contact" variant="outlined" className="hero-btn hero-btn--ghost" data-interactive>
+                <Button href="#contact" variant="outlined" className="hero-btn hero-btn--ghost" fullWidth={L.cta.fullWidth} data-interactive>
                   연락하기
                 </Button>
-                <span className="hero__social">
+                <Box
+                  component="span"
+                  className="hero__social"
+                  sx={{
+                    justifyContent: 'center',
+                    gap: isMobile ? '16px' : '8px',
+                    ml: isMobile ? 0 : '4px',
+                    mt: isMobile ? '4px' : 0,
+                    '& .hero-social': { width: L.social, height: L.social },
+                  }}
+                >
                   {socialLinks.map((s) => (
                     <Tooltip key={s.label} title={s.label} arrow>
                       <IconButton
@@ -170,12 +210,12 @@ export default function Hero() {
                       </IconButton>
                     </Tooltip>
                   ))}
-                </span>
-              </div>
+                </Box>
+              </Box>
               <ScratchReveal words={HERO.hiddenWords} />
             </Grid>
 
-            <Grid size={{ xs: 12, md: 5 }} sx={{ order: { xs: -1, md: 0 } }} className="hero__stage">
+            <Grid size={L.columns[1]} sx={{ order: isMobile ? -1 : 0, pt: isMobile ? '36px' : '40px' }} className="hero__stage">
               <span className="bubble hero__bubble" key={step} aria-live="polite">
                 {current.say}
               </span>
@@ -183,6 +223,7 @@ export default function Hero() {
                 type="button"
                 ref={charRef}
                 className="hero__char"
+                style={{ width: L.charWidth }}
                 onClick={() => {
                   setStep((s) => (s + 1) % STEPS.length);
                   setBounce((b) => b + 1);
@@ -212,7 +253,7 @@ export default function Hero() {
           <span>SCROLL DOWN</span>
           <span className="scroll-down__arrow" aria-hidden="true" />
         </a>
-      </section>
+      </Box>
     </ThemeProvider>
   );
 }
