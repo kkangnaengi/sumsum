@@ -3,11 +3,15 @@
 // - 배경: 따뜻한 빛 그라데이션 + 점 패턴 + CSS 도형(원·고리·네모·세모·반원)
 // - 글: 라벨 타이핑 효과 → 헤드라인 조각별 페이드업 → 설명
 // - 깡냉이 시선 이동 + 클릭 변화 + 말풍선 + 드래그 리빌 + 돋보기(숨은 오브젝트)
+// - CTA: 프로젝트 보기(주요) · 연락하기(보조) · GitHub·메일 아이콘 · SCROLL DOWN (MUI Button / IconButton)
 import { useEffect, useRef, useState } from 'react';
-import { Container } from '@mui/material';
+import { Button, Container, IconButton, Tooltip } from '@mui/material';
+import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import MailOutlineRounded from '@mui/icons-material/MailOutlineRounded';
 import Grid from '@mui/material/Grid';
 import { ThemeProvider } from '@mui/material/styles';
-import { HERO } from '../content.js';
+import { CONTACT, HERO } from '../content.js';
 import { useFancyPointer, useHidden } from '../hidden.jsx';
 import aboutMeTheme from './aboutme/theme.js';
 import HiddenObject from './HiddenObject.jsx';
@@ -24,6 +28,10 @@ const STEPS = [
   { expression: 'happy', palette: 'yellow', say: '같이 찾아봐요!' },
 ];
 const LOOK_MAX = 7;
+// 메일 버튼은 CONTACT.email 이 있을 때만 보여 줍니다.
+const socialLinks = HERO.social
+  .map((s) => (s.icon === 'mail' ? { ...s, href: CONTACT.email ? `mailto:${CONTACT.email}` : null } : s))
+  .filter((s) => s.href);
 const EYEBROW = 'PORTFOLIO';
 const TYPE_MS = 55;
 
@@ -140,6 +148,30 @@ export default function Hero() {
                 ))}
               </h1>
               <p className="hero__sub">{HERO.sub}</p>
+              <div className="hero__cta">
+                <Button href="#works" className="hero-btn hero-btn--primary" endIcon={<ArrowForwardRounded />} disableElevation data-interactive>
+                  프로젝트 보기
+                </Button>
+                <Button href="#contact" variant="outlined" className="hero-btn hero-btn--ghost" data-interactive>
+                  연락하기
+                </Button>
+                <span className="hero__social">
+                  {socialLinks.map((s) => (
+                    <Tooltip key={s.label} title={s.label} arrow>
+                      <IconButton
+                        href={s.href}
+                        target={s.newTab ? '_blank' : undefined}
+                        rel={s.newTab ? 'noopener noreferrer' : undefined}
+                        aria-label={s.newTab ? `${s.label} (새 탭에서 열림)` : s.label}
+                        className="hero-social"
+                        data-interactive
+                      >
+                        {s.icon === 'github' ? <GitHubIcon /> : <MailOutlineRounded />}
+                      </IconButton>
+                    </Tooltip>
+                  ))}
+                </span>
+              </div>
               <ScratchReveal words={HERO.hiddenWords} />
             </Grid>
 

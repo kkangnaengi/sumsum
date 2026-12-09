@@ -42,6 +42,11 @@ export const HERO = {
     ['재미있는 가능성들이', '많습니다.'],
   ],
   sub: '저는 그 가능성을 발견하고, 새로운 이야기를 만드는 사람입니다.',
+  // 첫 화면 소셜 버튼 (새 탭으로 여는 것은 newTab: true). 메일 주소는 아래 CONTACT.email 을 씁니다.
+  social: [
+    { label: 'GitHub', icon: 'github', href: 'https://github.com/kkangnaengi', newTab: true },
+    { label: '메일 보내기', icon: 'mail', newTab: false }, // 주소는 CONTACT.email (비어 있으면 버튼이 숨겨짐)
+  ],
   // 드래그하면 드러나는 보너스 단어
   hiddenWords: ['관찰', '발견', '인사이트', '콘셉트', '이야기', '확장'],
 };
