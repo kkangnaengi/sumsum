@@ -191,13 +191,6 @@ export default function Projects() {
                   <span className="work-card__thumb-no">{p.no}</span>
                   {!p.thumb && <span className="work-card__thumb-title">{p.titleEn}</span>}
                 </span>
-                <span className="work-card__labels">
-                  {p.labels.map((l) => (
-                    <span key={l} className="label">
-                      {l}
-                    </span>
-                  ))}
-                </span>
                 <span className="work-card__title">{p.title}</span>
                 <span className="work-card__one">{p.oneLine}</span>
                 <span className="work-card__insight">💡 {p.insight}</span>

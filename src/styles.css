@@ -1267,19 +1267,6 @@ p {
   font-size: clamp(30px, 3.4vw, 46px);
   line-height: 1;
 }
-.work-card__labels {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.label {
-  padding: 1px 10px;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
 .work-card__title {
   font-family: var(--font-display);
   font-size: 26px;
