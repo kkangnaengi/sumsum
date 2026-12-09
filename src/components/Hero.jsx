@@ -1,0 +1,186 @@
+// 첫 화면 (어두운 배경)
+// - 레이아웃: MUI Container + Grid (데스크톱 글 7 : 캐릭터 5, 모바일은 캐릭터가 위)
+// - 배경: 따뜻한 빛 그라데이션 + 점 패턴 + CSS 도형(원·고리·네모·세모·반원)
+// - 글: 라벨 타이핑 효과 → 헤드라인 조각별 페이드업 → 설명
+// - 깡냉이 시선 이동 + 클릭 변화 + 말풍선 + 드래그 리빌 + 돋보기(숨은 오브젝트)
+import { useEffect, useRef, useState } from 'react';
+import { Container } from '@mui/material';
+import Grid from '@mui/material/Grid';
+import { ThemeProvider } from '@mui/material/styles';
+import { HERO } from '../content.js';
+import { useFancyPointer, useHidden } from '../hidden.jsx';
+import aboutMeTheme from './aboutme/theme.js';
+import HiddenObject from './HiddenObject.jsx';
+import Kkangnaengi from './Kkangnaengi.jsx';
+import ScratchReveal from './ScratchReveal.jsx';
+
+// 클릭할 때마다 표정과 색이 순서대로 바뀝니다. (기획서 4장 #9)
+const STEPS = [
+  { expression: 'default', palette: 'yellow', say: 'Touch me!' },
+  { expression: 'happy', palette: 'pink', say: '헤헤, 간지러워요!' },
+  { expression: 'wink', palette: 'yellow', say: '숨숨! 어디 숨었게?' },
+  { expression: 'surprised', palette: 'sky', say: '앗, 들켰다!' },
+  { expression: 'wink', palette: 'orange', say: '사이트 곳곳에 5개가 숨어 있어요!' },
+  { expression: 'happy', palette: 'yellow', say: '같이 찾아봐요!' },
+];
+const LOOK_MAX = 7;
+const EYEBROW = 'BRAND PLANNER PORTFOLIO';
+const TYPE_MS = 55;
+
+// 배경 도형 (위치·크기·색·떠다니는 속도). 모두 CSS 로 그립니다.
+const SHAPES = [
+  { kind: 'ring', color: 'var(--yellow)', size: 120, top: '12%', left: '-3%', dur: 9 },
+  { kind: 'circle', color: 'var(--pink)', size: 18, top: '22%', left: '46%', dur: 6 },
+  { kind: 'square', color: 'var(--sky)', size: 46, top: '70%', left: '6%', dur: 8 },
+  { kind: 'triangle', color: 'var(--orange)', size: 40, top: '14%', left: '88%', dur: 7 },
+  { kind: 'half', color: 'var(--lavender)', size: 90, top: '84%', left: '58%', dur: 10 },
+  { kind: 'circle', color: 'var(--sky)', size: 12, top: '58%', left: '94%', dur: 5 },
+  { kind: 'plus', color: 'var(--mint)', size: 28, top: '64%', left: '50%', dur: 7 },
+  { kind: 'plus', color: 'var(--pink)', size: 22, top: '86%', left: '30%', dur: 9 },
+];
+
+/** 라벨 타이핑 효과 (움직임을 줄인 환경·내용만 보기에서는 바로 전체 표시) */
+function useTyping(text, enabled) {
+  const [count, setCount] = useState(enabled ? 0 : text.length);
+  useEffect(() => {
+    if (!enabled) {
+      setCount(text.length);
+      return undefined;
+    }
+    setCount(0);
+    const id = setInterval(() => {
+      setCount((c) => {
+        if (c >= text.length) clearInterval(id);
+        return Math.min(c + 1, text.length);
+      });
+    }, TYPE_MS);
+    return () => clearInterval(id);
+  }, [text, enabled]);
+  return { typed: text.slice(0, count), done: count >= text.length };
+}
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export default function Hero() {
+  const fancy = useFancyPointer();
+  const { calm } = useHidden();
+  const charRef = useRef(null);
+  const [step, setStep] = useState(0);
+  const [bounce, setBounce] = useState(0);
+  const [look, setLook] = useState({ x: 0, y: 0 });
+  const { typed, done } = useTyping(EYEBROW, !calm && !prefersReducedMotion());
+
+  // 마우스 방향으로 눈동자 이동 (마우스가 있는 기기에서만)
+  useEffect(() => {
+    if (!fancy) {
+      setLook({ x: 0, y: 0 });
+      return undefined;
+    }
+    let frame = 0;
+    const onMove = (e) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = charRef.current?.getBoundingClientRect();
+        if (!r) return;
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height * 0.58);
+        const len = Math.hypot(dx, dy) || 1;
+        const k = Math.min(1, len / 300);
+        setLook({ x: (dx / len) * LOOK_MAX * k, y: (dy / len) * LOOK_MAX * k });
+      });
+    };
+    window.addEventListener('pointermove', onMove);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(frame);
+    };
+  }, [fancy]);
+
+  const current = STEPS[step];
+  let chunkIndex = 0; // 헤드라인 조각마다 등장 순서를 하나씩 늦춤
+
+  return (
+    <ThemeProvider theme={aboutMeTheme}>
+      <section id="hero" className="hero" aria-labelledby="hero-title" data-cursor="scroll">
+        {/* 배경: 빛 + 점 패턴 + 도형 */}
+        <div className="hero__bg" aria-hidden="true">
+          <span className="hero__glow hero__glow--a" />
+          <span className="hero__glow hero__glow--b" />
+          <span className="hero__dots" />
+          {SHAPES.map((s, i) => (
+            <span
+              key={i}
+              className={`hero-shape hero-shape--${s.kind}`}
+              style={{ '--c': s.color, '--s': `${s.size}px`, '--dur': `${s.dur}s`, top: s.top, left: s.left }}
+            />
+          ))}
+        </div>
+
+        <Container maxWidth="lg" disableGutters className="hero__inner">
+          <Grid container columnSpacing={{ xs: 0, md: 6 }} rowSpacing={{ xs: 2, md: 0 }} alignItems="center" sx={{ width: '100%' }}>
+            <Grid size={{ xs: 12, md: 7 }} className="hero__copy">
+              <p className="hero__eyebrow" aria-label={EYEBROW}>
+                <span className="hero__eyebrow-dot" aria-hidden="true" />
+                <span aria-hidden="true">{typed}</span>
+                <span className={`hero__caret ${done ? 'is-done' : ''}`} aria-hidden="true" />
+              </p>
+              <h1 id="hero-title" className="hero__title">
+                {HERO.lines.map((chunks, i) => (
+                  <span key={chunks.join()} className={`hero__line hero__line--${i + 1}`}>
+                    {chunks.map((c) => {
+                      const d = 0.35 + chunkIndex++ * 0.14;
+                      return (
+                        <span key={c} className="hero__chunk" style={{ '--d': `${d}s` }}>
+                          {c}{' '}
+                        </span>
+                      );
+                    })}
+                  </span>
+                ))}
+              </h1>
+              <p className="hero__sub">{HERO.sub}</p>
+              <ScratchReveal words={HERO.hiddenWords} />
+            </Grid>
+
+            <Grid size={{ xs: 12, md: 5 }} sx={{ order: { xs: -1, md: 0 } }} className="hero__stage">
+              <span className="bubble hero__bubble" key={step} aria-live="polite">
+                {current.say}
+              </span>
+              <button
+                type="button"
+                ref={charRef}
+                className="hero__char"
+                onClick={() => {
+                  setStep((s) => (s + 1) % STEPS.length);
+                  setBounce((b) => b + 1);
+                }}
+                aria-label="깡냉이를 눌러 표정 바꾸기"
+                data-interactive
+              >
+                <span className="hero__halo" aria-hidden="true" />
+                <span className="hero__char-bounce" key={bounce}>
+                  <Kkangnaengi
+                    className="hero__char-svg"
+                    palette={current.palette}
+                    expression={current.expression}
+                    look={look}
+                    title={`깡냉이 (${current.expression})`}
+                  />
+                </span>
+                <span className="hero__ground" aria-hidden="true" />
+              </button>
+            </Grid>
+          </Grid>
+        </Container>
+
+        <HiddenObject id="magnifier" className="hero__magnifier" />
+
+        <a href="#about" className="scroll-down" data-interactive>
+          <span>SCROLL DOWN</span>
+          <span className="scroll-down__arrow" aria-hidden="true" />
+        </a>
+      </section>
+    </ThemeProvider>
+  );
+}
