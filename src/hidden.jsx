@@ -2,23 +2,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { OBJECTS } from './content.js';
 
-const STORAGE_KEY = 'find-the-hidden:found';
+// 찾은 오브젝트는 저장하지 않습니다 → 새로고침하면 0/5 부터 다시 시작.
+// (예전 버전이 브라우저에 남겨 둔 기록은 아래 useEffect 에서 지웁니다)
+const OLD_FOUND_KEY = 'find-the-hidden:found';
 const CALM_KEY = 'find-the-hidden:calm';
 const HINT_DELAY = 30000; // 30초 동안 못 찾으면 힌트
 
 const HiddenContext = createContext(null);
 
-function loadFound() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
-    return OBJECTS.map((o) => o.id).filter((id) => saved.includes(id));
-  } catch {
-    return [];
-  }
-}
-
 export function HiddenProvider({ children }) {
-  const [found, setFound] = useState(loadFound);
+  const [found, setFound] = useState([]);
   const [calm, setCalm] = useState(() => localStorage.getItem(CALM_KEY) === '1');
   const [toast, setToast] = useState(null);
   const [showFinal, setShowFinal] = useState(false);
@@ -27,8 +20,8 @@ export function HiddenProvider({ children }) {
   const [resetCount, setResetCount] = useState(0);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(found));
-  }, [found]);
+    localStorage.removeItem(OLD_FOUND_KEY);
+  }, []);
 
   useEffect(() => {
     localStorage.setItem(CALM_KEY, calm ? '1' : '0');
