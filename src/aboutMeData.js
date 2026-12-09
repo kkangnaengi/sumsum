@@ -18,7 +18,7 @@ export const INITIAL_ABOUT_ME = {
       title: '나의 개발 스토리',
       label: 'STORY',
       tone: 'pink',
-      content: '',
+      content: '평소 주변의 사소한 것들을 관찰하고 새로운 방식으로 해석하는 것을 좋아했습니다. 단순히 예쁘고 멋진 것을 만드는 것보다 사람들의 관심을 끄는 이유와 브랜드만의 특별한 매력이 무엇인지 궁금해했습니다. 이러한 호기심을 바탕으로 브랜드가 가진 숨겨진 가치를 발견하고 새로운 콘셉트로 발전시키는 브랜드 기획에 관심을 갖게 되었습니다.', // content.js ABOUT 글을 옮겨 옴
       placeholder: '개발을 시작하게 된 계기나 경험을 작성해주세요',
       showInHome: true,
     },
@@ -27,7 +27,7 @@ export const INITIAL_ABOUT_ME = {
       title: '개발 철학',
       label: 'PHILOSOPHY',
       tone: 'yellow',
-      content: '',
+      content: '익숙한 것도 새로운 시선으로 바라보며, 작은 디테일에서도 특별한 가능성을 발견하는 것을 중요하게 생각합니다. 아이디어를 제안하는 것에서 끝나지 않고 시장과 소비자의 관점에서 근거를 찾고, 실제 브랜드 가치로 연결할 수 있는 기획을 추구합니다.', // content.js ABOUT 글을 옮겨 옴
       placeholder: '개발할 때 중요하게 생각하는 가치나 원칙을 작성해주세요',
       showInHome: true,
     },
@@ -36,7 +36,7 @@ export const INITIAL_ABOUT_ME = {
       title: '개인적인 이야기',
       label: 'PERSONAL',
       tone: 'sky',
-      content: '',
+      content: '호기심이 많고 관찰하는 것을 좋아하는 성격입니다. 귀여운 캐릭터와 패키지 디자인 수집, 새로운 공간 탐방 등을 즐깁니다. 다양한 취향과 경험에서 영감을 얻으며, 엉뚱한 상상도 구체적인 아이디어로 발전시키는 것이 저만의 매력입니다.', // content.js ABOUT 글을 옮겨 옴
       placeholder: '취미, 관심사 등 개인적인 내용을 작성해주세요',
       showInHome: false,
     },

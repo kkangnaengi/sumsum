@@ -24,7 +24,7 @@ const STEPS = [
   { expression: 'happy', palette: 'yellow', say: '같이 찾아봐요!' },
 ];
 const LOOK_MAX = 7;
-const EYEBROW = 'BRAND PLANNER PORTFOLIO';
+const EYEBROW = 'PORTFOLIO';
 const TYPE_MS = 55;
 
 // 배경 도형 (위치·크기·색·떠다니는 속도). 모두 CSS 로 그립니다.

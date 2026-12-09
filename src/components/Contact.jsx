@@ -2,7 +2,7 @@
 import { CONTACT, SITE } from '../content.js';
 import HiddenObject from './HiddenObject.jsx';
 import Kkangnaengi from './Kkangnaengi.jsx';
-import { Reveal, Todo } from './Section.jsx';
+import { Reveal } from './Section.jsx';
 
 function MailButton({ className = 'btn' }) {
   if (!CONTACT.email) {
@@ -37,11 +37,6 @@ export default function Contact() {
               </a>
             )}
           </div>
-          {!CONTACT.email && (
-            <p className="contact__todo">
-              <Todo>이메일 주소를 content.js 에 넣으면 버튼이 켜집니다</Todo>
-            </p>
-          )}
         </Reveal>
         <Kkangnaengi className="contact__char" palette="pink" expression="wink" showSparkles={false} title="윙크하는 깡냉이" />
         <HiddenObject id="gem" className="contact__gem" />

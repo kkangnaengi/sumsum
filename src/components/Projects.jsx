@@ -200,7 +200,7 @@ export default function Projects() {
               </span>
               <span className="work-card__title">브랜드 기획 사례</span>
               <span className="work-card__one">
-                <Todo>분석 → 콘셉트 → 결과가 담긴 사례 1건 추가 예정</Todo>
+                분석 → 콘셉트 → 결과가 담긴 브랜드 기획 사례를 준비하고 있어요.
               </span>
             </div>
           </Reveal>

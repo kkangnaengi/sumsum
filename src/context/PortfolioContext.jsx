@@ -11,7 +11,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { INITIAL_ABOUT_ME, getTopSkills, summarize } from '../aboutMeData.js';
 
-const STORAGE_KEY = 'find-the-hidden:about-me';
+const STORAGE_KEY = 'find-the-hidden:about-me:v2';
 const HOME_SKILL_COUNT = 4;
 const SUMMARY_LENGTH = 100;
 
