@@ -7,8 +7,20 @@ import Section from './Section.jsx';
 
 const SkillTile = memo(function SkillTile({ skill }) {
   const { deep, soft } = getCategory(skill.category);
+  const tipId = `skill-tip-${skill.id}`;
   return (
-    <li className="home-skill" style={{ '--skill-deep': deep, '--skill-soft': soft }} title={skill.description}>
+    <li
+      className="home-skill"
+      style={{ '--skill-deep': deep, '--skill-soft': soft }}
+      tabIndex={0}
+      aria-describedby={skill.description ? tipId : undefined}
+      data-touch
+    >
+      {skill.description && (
+        <span className="home-skill__tip" role="tooltip" id={tipId}>
+          {skill.description}
+        </span>
+      )}
       <span className="home-skill__icon" aria-hidden="true">
         {SKILL_ICONS[skill.icon] ?? '✨'}
       </span>

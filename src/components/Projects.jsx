@@ -173,9 +173,21 @@ export default function Projects() {
                 onClick={() => setActive(p)}
                 aria-haspopup="dialog"
                 data-interactive
+                data-touch
               >
                 <span className={`work-card__thumb tone-${p.color}${p.thumb ? ' has-image' : ''}`} aria-hidden="true">
                   {p.thumb && <img className="work-card__thumb-img" src={p.thumb} alt="" draggable="false" loading="lazy" />}
+                  {/* 호버하면 아래에서 올라오는 정보: 주요 기능 3개 + 자세히 보기 */}
+                  <span className="work-card__overlay">
+                    <span className="work-card__overlay-parts">
+                      {p.parts.slice(0, 3).map((part) => (
+                        <span key={part} className="work-card__overlay-part">
+                          {part}
+                        </span>
+                      ))}
+                    </span>
+                    <span className="work-card__overlay-cta">자세히 보기 →</span>
+                  </span>
                   <span className="work-card__thumb-no">{p.no}</span>
                   {!p.thumb && <span className="work-card__thumb-title">{p.titleEn}</span>}
                 </span>

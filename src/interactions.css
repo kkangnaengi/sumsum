@@ -1,0 +1,320 @@
+/* ─────────────────────────────────────────────────────────────
+   호버 인터랙션 모음 (리플·터치 처리는 src/interactions.js)
+   - 마우스: :hover (마우스가 있는 화면에서만, 휴대폰에서 효과가 남아 있지 않게)
+   - 키보드: :focus-visible
+   - 휴대폰: 누르는 동안 .is-touch (interactions.js 가 붙여 줌)
+   - 움직이는 요소에만 will-change 를 걸어 브라우저가 미리 준비하게 합니다.
+   ───────────────────────────────────────────────────────────── */
+
+/* ───── 1. 버튼: 3D 기울기 + 그라데이션 빛 지나가기 + 리플 ───── */
+.btn,
+.chip--solid {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  transition:
+    transform 0.35s var(--ease-pop),
+    background-position 0.7s ease,
+    box-shadow 0.3s ease;
+  will-change: transform;
+}
+.btn {
+  background-image: linear-gradient(115deg, var(--ink) 0 38%, #7a6558 50%, var(--ink) 62% 100%);
+}
+.btn--ghost {
+  background-color: transparent;
+  background-image: linear-gradient(115deg, transparent 0 38%, rgba(244, 167, 181, 0.55) 50%, transparent 62% 100%);
+}
+.chip--solid {
+  background-image: linear-gradient(115deg, var(--pink) 0 38%, #fbd5dc 50%, var(--pink) 62% 100%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(.is-disabled):hover {
+    transform: perspective(600px) rotateX(14deg) translateY(-4px);
+    background-position: 0 0;
+    box-shadow: 0 12px 18px -10px rgba(58, 50, 46, 0.55);
+  }
+  .chip--solid:hover {
+    transform: perspective(500px) rotateX(16deg) translateY(-3px);
+    background-position: 0 0;
+    box-shadow: 0 8px 14px -8px rgba(58, 50, 46, 0.5);
+  }
+}
+.btn:not(.is-disabled):focus-visible,
+.chip--solid:focus-visible {
+  transform: perspective(600px) rotateX(14deg) translateY(-4px);
+  background-position: 0 0;
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+}
+.btn:not(.is-disabled):active,
+.chip--solid:active {
+  transform: perspective(600px) rotateX(0deg) translateY(1px) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+/* 리플: 누른 자리에서 퍼지는 물결 (interactions.js 가 span.ripple 을 넣음) */
+.ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.28;
+  transform: scale(0);
+  pointer-events: none;
+  animation: ripple 0.65s ease-out forwards;
+}
+@keyframes ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Hero 주요 버튼(MUI Button, 리플은 MUI 기본 효과): 버터 → 오렌지 그라데이션 */
+.hero__cta .hero-btn--primary {
+  background: linear-gradient(115deg, var(--yellow) 0 40%, #fbe7a6 50%, var(--orange) 70% 100%) 100% 0 / 260% 100%;
+  will-change: transform;
+  transition:
+    transform 0.35s var(--ease-pop),
+    background-position 0.7s ease,
+    box-shadow 0.25s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero__cta .hero-btn--primary:hover {
+    animation: none;
+    background-position: 0 0;
+    transform: perspective(600px) rotateX(14deg) translateY(-4px);
+    box-shadow: 0 9px 0 rgba(0, 0, 0, 0.45);
+  }
+  .hero__cta .hero-btn--primary:hover .MuiButton-endIcon {
+    transform: translateX(4px);
+  }
+}
+.hero__cta .hero-btn--primary:focus-visible {
+  animation: none;
+  background-position: 0 0;
+  transform: perspective(600px) rotateX(14deg) translateY(-4px);
+}
+.hero__cta .hero-btn--primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  transition-duration: 0.1s;
+}
+
+/* ───── 2. 프로젝트 카드: 떠오름 + 그림자 확장 + 정보 오버레이 ───── */
+/* ───── 4. 썸네일 이미지: 확대 + 색 보정 필터 + 오버레이 ───── */
+.work-card:not(.work-card--empty) .work-card__thumb {
+  box-shadow: 0 0 0 var(--ink), 0 0 0 -12px rgba(58, 50, 46, 0);
+  will-change: transform;
+  transition:
+    transform 0.45s var(--ease-pop),
+    box-shadow 0.35s ease;
+}
+.work-card__thumb-img {
+  will-change: transform;
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.4s ease;
+}
+.work-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 18px 20px;
+  background: linear-gradient(to top, rgba(46, 40, 36, 0.88) 0%, rgba(46, 40, 36, 0.55) 45%, rgba(46, 40, 36, 0) 80%);
+  color: var(--cream);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.work-card__overlay-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateY(14px);
+  transition: transform 0.45s var(--ease-pop);
+}
+.work-card__overlay-part {
+  padding: 2px 10px;
+  background: rgba(251, 247, 239, 0.16);
+  border: 1.5px solid rgba(251, 247, 239, 0.6);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.work-card__overlay-cta {
+  align-self: flex-start;
+  padding: 4px 14px;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  transform: translateY(14px);
+  transition: transform 0.45s 0.05s var(--ease-pop);
+}
+.work-card__more {
+  transition: transform 0.25s var(--ease-pop);
+}
+
+/* 호버·포커스·터치 공통 상태 */
+@media (hover: hover) and (pointer: fine) {
+  .work-card:not(.work-card--empty):hover .work-card__thumb {
+    transform: translateY(-10px) rotate(-0.8deg);
+    box-shadow: 0 8px 0 var(--ink), 0 26px 34px -14px rgba(58, 50, 46, 0.55);
+  }
+  .work-card:hover .work-card__thumb-img {
+    transform: scale(1.09);
+    filter: saturate(1.2) contrast(1.05);
+  }
+  .work-card:hover .work-card__thumb::after {
+    transform: scale(1.6);
+  }
+  .work-card:hover .work-card__overlay {
+    opacity: 1;
+  }
+  .work-card:hover .work-card__overlay-parts,
+  .work-card:hover .work-card__overlay-cta {
+    transform: none;
+  }
+  .work-card:hover .work-card__more {
+    transform: translateX(6px);
+  }
+}
+.work-card:is(:focus-visible, .is-touch) .work-card__thumb {
+  transform: translateY(-10px) rotate(-0.8deg);
+  box-shadow: 0 8px 0 var(--ink), 0 26px 34px -14px rgba(58, 50, 46, 0.55);
+}
+.work-card:is(:focus-visible, .is-touch) .work-card__thumb-img {
+  transform: scale(1.09);
+  filter: saturate(1.2) contrast(1.05);
+}
+.work-card:is(:focus-visible, .is-touch) .work-card__overlay {
+  opacity: 1;
+}
+.work-card:is(:focus-visible, .is-touch) :is(.work-card__overlay-parts, .work-card__overlay-cta) {
+  transform: none;
+}
+.work-card:focus-visible {
+  outline: none;
+}
+.work-card:focus-visible .work-card__thumb {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* ───── 3. 스킬 카드·로고: 떠오름 + 로고 회전 + 글로우 + 툴팁 ───── */
+.home-skill {
+  position: relative;
+  will-change: transform;
+  transition:
+    transform 0.4s var(--ease-pop),
+    box-shadow 0.3s ease;
+  cursor: default;
+}
+.home-skill:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+.home-skill__icon {
+  will-change: transform;
+  transition:
+    transform 0.8s var(--ease-pop),
+    box-shadow 0.35s ease;
+}
+.home-skill__tip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  z-index: 4;
+  width: max-content;
+  max-width: min(300px, 80vw);
+  padding: 8px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 8px) scale(0.92);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s var(--ease-pop);
+  pointer-events: none;
+}
+.home-skill__tip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -8px;
+  border: 8px solid transparent;
+  border-top-color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-skill:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 0 var(--skill-deep), 0 24px 30px -16px rgba(58, 50, 46, 0.45);
+  }
+  .home-skill:hover .home-skill__icon {
+    transform: rotateY(360deg) scale(1.08);
+    box-shadow:
+      0 0 0 6px var(--paper),
+      0 0 0 9px color-mix(in srgb, var(--skill-deep) 35%, transparent),
+      0 0 26px 6px color-mix(in srgb, var(--skill-deep) 45%, transparent);
+  }
+  .home-skill:hover .home-skill__tip {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+.home-skill:is(:focus-visible, .is-touch) {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 0 var(--skill-deep), 0 24px 30px -16px rgba(58, 50, 46, 0.45);
+}
+.home-skill:is(:focus-visible, .is-touch) .home-skill__icon {
+  transform: rotateY(360deg) scale(1.08);
+  box-shadow:
+    0 0 0 6px var(--paper),
+    0 0 0 9px color-mix(in srgb, var(--skill-deep) 35%, transparent),
+    0 0 26px 6px color-mix(in srgb, var(--skill-deep) 45%, transparent);
+}
+.home-skill:is(:focus-visible, .is-touch) .home-skill__tip {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* ───── 동작 줄이기: 움직임은 빼고, 정보(오버레이·툴팁)는 그대로 보여 줌 ───── */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .chip--solid,
+  .hero__cta .hero-btn--primary,
+  .work-card__thumb,
+  .work-card__thumb-img,
+  .home-skill,
+  .home-skill__icon {
+    transition: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+  .ripple {
+    display: none;
+  }
+}
