@@ -165,9 +165,6 @@
   transform: translateY(14px);
   transition: transform 0.45s 0.05s var(--ease-pop);
 }
-.work-card__more {
-  transition: transform 0.25s var(--ease-pop);
-}
 
 /* 호버·포커스·터치 공통 상태 */
 @media (hover: hover) and (pointer: fine) {
@@ -188,9 +185,6 @@
   .work-card:hover .work-card__overlay-parts,
   .work-card:hover .work-card__overlay-cta {
     transform: none;
-  }
-  .work-card:hover .work-card__more {
-    transform: translateX(6px);
   }
 }
 .work-card:is(:focus-visible, .is-touch) .work-card__thumb {

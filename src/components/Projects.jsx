@@ -201,7 +201,6 @@ export default function Projects() {
                 <span className="work-card__title">{p.title}</span>
                 <span className="work-card__one">{p.oneLine}</span>
                 <span className="work-card__insight">💡 {p.insight}</span>
-                <span className="work-card__more">자세히 보기 →</span>
               </button>
             </Reveal>
           ))}

@@ -73,7 +73,7 @@ const prefersReducedMotion = () =>
 
 // "프로젝트 보기": Works 섹션 맨 위(큰 위쪽 여백 포함)가 아니라 제목 바로 위로 이동해서
 // 제목과 프로젝트 카드가 한 화면에 더 많이 보이게 합니다.
-const WORKS_GAP = 74; // 상단 바 아래로 남길 여백(px). 클수록 도착 위치가 위로 (섹션 위쪽 여백이 더 보임)
+const WORKS_GAP = 0; // 상단 바 아래로 남길 여백(px). 작을수록 화면이 더 내려가서 내용이 위쪽에 보임
 function scrollToWorks(e) {
   const section = document.getElementById('works');
   if (!section) return; // 섹션이 없으면 기본 링크(#works)로 이동
