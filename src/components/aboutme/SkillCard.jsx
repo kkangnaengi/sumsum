@@ -11,6 +11,7 @@ import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import { SKILL_ICONS, getCategory } from '../../aboutMeData.js';
 import { usePortfolioActions } from '../../context/PortfolioContext.jsx';
 import { useHidden } from '../../hidden.jsx';
+import { useCountUp } from '../../hooks/useProgress.js';
 import { DISPLAY_FONT, INK, INK_SOFT, PAPER } from './theme.js';
 
 /** @param {object} skill - { id, icon, name, level, category, description } */
@@ -24,6 +25,8 @@ function SkillCard({ skill }) {
   const isEditing = draftLevel !== null;
   const level = isEditing ? draftLevel : skill.level;
   const shownLevel = calm || isVisible ? level : 0;
+  // 바가 차오르는 1.2초 동안 숫자도 0 → 숙련도로 함께 셉니다
+  const countedLevel = useCountUp(skill.level, isVisible, 1200);
 
   useEffect(() => {
     const el = ref.current;
@@ -70,7 +73,7 @@ function SkillCard({ skill }) {
           <Typography noWrap sx={{ flex: 1, minWidth: 0, fontFamily: DISPLAY_FONT, fontSize: 20, color: INK }}>
             {skill.name}
           </Typography>
-          <Typography sx={{ fontWeight: 800, fontSize: 17, color: deep, fontVariantNumeric: 'tabular-nums' }}>{level}%</Typography>
+          <Typography sx={{ fontWeight: 800, fontSize: 17, color: deep, fontVariantNumeric: 'tabular-nums' }}>{isEditing ? draftLevel : countedLevel}%</Typography>
           <IconButton
             size="small"
             onClick={(e) => {

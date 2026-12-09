@@ -4,6 +4,7 @@ import Contact from './components/Contact.jsx';
 import Cursor from './components/Cursor.jsx';
 import FinalMessage, { Toast } from './components/FinalMessage.jsx';
 import Header from './components/Header.jsx';
+import LoadingSkeleton from './components/LoadingSkeleton.jsx';
 import Hero from './components/Hero.jsx';
 import Projects from './components/Projects.jsx';
 import Skills from './components/Skills.jsx';
@@ -38,13 +39,15 @@ export default function App() {
   return (
     <HiddenProvider>
       <PortfolioProvider>
+        {/* 스크롤 진행 바: 페이지를 얼마나 내려왔는지 (scrollFx.js 의 --scroll-progress) */}
+        <div className="scroll-progress" aria-hidden="true" />
         <a href={page === 'home' ? '#about' : '#about-me-title'} className="skip-link">
           본문으로 건너뛰기
         </a>
         <Header page={page} />
         <main>
           {page === 'about-me' ? (
-            <Suspense fallback={<p className="aboutme-loading">불러오는 중…</p>}>
+            <Suspense fallback={<LoadingSkeleton />}>
               <AboutMePage />
             </Suspense>
           ) : (

@@ -144,8 +144,9 @@ export default function Hero() {
           {SHAPES.map((s, i) => (
             <span
               key={i}
+              /* --depth: 패럴렉스 깊이 (클수록 스크롤할 때 더 많이 움직여 앞에 있는 것처럼 보임) */
               className={`hero-shape hero-shape--${s.kind}`}
-              style={{ '--c': s.color, '--s': `${s.size}px`, '--dur': `${s.dur}s`, top: s.top, left: s.left }}
+              style={{ '--c': s.color, '--s': `${s.size}px`, '--dur': `${s.dur}s`, '--depth': 0.15 + (i % 3) * 0.15, top: s.top, left: s.left }}
             />
           ))}
         </div>

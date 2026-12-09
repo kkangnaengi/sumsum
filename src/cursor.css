@@ -1,0 +1,61 @@
+/* ─────────────────────────────────────────────────────────────
+   커스텀 커서 (움직임 계산은 src/components/Cursor.jsx)
+   - 커서 레이어 전체가 pointer-events: none → 클릭은 그대로 아래 요소로 전달
+   - 팔로워 동그라미는 mix-blend-mode: difference → 배경색을 뒤집어서
+     어두운 Hero 에서는 밝게, 밝은 섹션에서는 어둡게 보입니다.
+   ───────────────────────────────────────────────────────────── */
+
+/* 1) 팔로워 동그라미 + 3) 상태별 변형 */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  will-change: transform, width, height;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    border-width 0.2s ease;
+}
+.cursor-ring[data-state='hidden'] {
+  opacity: 0;
+}
+/* 누를 수 있는 곳: 커지면서 속이 채워짐 (difference 라 아래 글자가 반전되어 보임) */
+.cursor-ring[data-state='hover'] {
+  background: #fff;
+}
+/* 2) 자석: 버튼 모양으로 달라붙는 테두리 */
+.cursor-ring[data-state='magnet'] {
+  border-width: 2.5px;
+  background: rgba(255, 255, 255, 0.12);
+}
+/* 카드 위: 브랜드 분홍 원으로 크게 (이때는 색을 뒤집지 않음) */
+.cursor-ring[data-state='card'] {
+  mix-blend-mode: normal;
+  background: rgba(244, 167, 181, 0.22);
+  border-color: var(--pink);
+}
+
+/* 4) 트레일: 파스텔 별 8개, 뒤로 갈수록 작고 흐리게 (--i: 0~7) */
+.cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin: 8px 0 0 10px;
+  font-size: calc(16px - var(--i) * 1.4px);
+  line-height: 1;
+  color: var(--yellow);
+  text-shadow: 0 0 2px var(--ink);
+  opacity: calc(1 - var(--i) * 0.11);
+  pointer-events: none;
+  will-change: transform;
+}
+.cursor-trail--1 { color: var(--pink); }
+.cursor-trail--2 { color: var(--sky); }
+.cursor-trail--3 { color: var(--mint); }

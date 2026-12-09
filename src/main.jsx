@@ -5,11 +5,17 @@ import '@fontsource/jua/latin-400.css';
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './styles.css';
 import './interactions.css';
+import './progress.css';
+import './scroll.css';
+import './cursor.css';
 import App from './App.jsx';
 import { setupInteractions } from './interactions.js';
+import { setupScrollFx } from './scrollFx.js';
 
 // 버튼 리플 + 휴대폰 터치 호버 (한 번만 설치)
 setupInteractions();
+// 스크롤 패럴렉스·진행 바 (CSS 변수만 갱신)
+setupScrollFx();
 
 // 새로고침(F5)하면 항상 홈 첫 화면에서 시작합니다.
 // - 브라우저가 이전 스크롤 위치를 되살리지 않게 하고 (scrollRestoration)

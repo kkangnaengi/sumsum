@@ -205,6 +205,14 @@ export const PROJECTS = [
   },
 ];
 
+// 직접 만들어 GitHub Pages 에 배포한 사이트 (숫자 카운터의 근거)
+export const DEPLOYED_SITES = [
+  { name: '와글와구락부', url: 'https://kkangnaengi.github.io/my-community/' },
+  { name: '또찍? TTOJJIK?', url: 'https://kkangnaengi.github.io/my-appcommunity/' },
+  { name: '옥수수 농장 포트폴리오', url: 'https://kkangnaengi.github.io/my-portfolio/' },
+  { name: '숨숨', url: 'https://kkangnaengi.github.io/sumsum/' },
+];
+
 export const STEP_LABELS = [
   ['problem', 'PROBLEM', '문제'],
   ['insight', 'INSIGHT', '인사이트'],

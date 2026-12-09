@@ -1,0 +1,103 @@
+/* ─────────────────────────────────────────────────────────────
+   스크롤 트리거 애니메이션 (값 계산은 src/scrollFx.js, 등장 감지는 Section.jsx 의 Reveal)
+   - 모든 움직임은 translate3d / scale 로 처리 → GPU(하드웨어 가속)가 그립니다.
+   - 스크롤 값은 CSS 변수로만 받습니다: --hero-y(px 숫자), --scroll-progress(0~1)
+   ───────────────────────────────────────────────────────────── */
+
+/* ───── 1·2. 등장 효과: 방향별 페이드인 + 슬라이드 (순차 delay 는 Reveal 의 --delay) ───── */
+.reveal {
+  --reveal-x: 0px;
+  --reveal-y: 28px;
+  --reveal-scale: 1;
+  transform: translate3d(var(--reveal-x), var(--reveal-y), 0) scale(var(--reveal-scale));
+}
+.reveal--left { --reveal-x: -56px; --reveal-y: 0px; }
+.reveal--right { --reveal-x: 56px; --reveal-y: 0px; }
+.reveal--zoom { --reveal-y: 18px; --reveal-scale: 0.88; }
+/* 나타난 뒤 상태(transform: none)는 styles.css 의 .reveal.is-shown 이 담당합니다.
+   (여기서 다시 정하지 않아야 카드 호버 효과가 덮이지 않아요) */
+
+/* ───── 3. 패럴렉스: Hero 의 여러 층이 서로 다른 속도로 움직임 ───── */
+/*  뒤 배경(빛·점)은 스크롤보다 느리게(아래로 따라옴) → 멀리 있는 느낌
+    도형은 깊이(--depth)만큼 더 빨리 위로 → 가까이 있는 느낌            */
+.hero__glow,
+.hero__dots,
+.hero-shape,
+.hero__inner {
+  will-change: transform;
+}
+.hero__glow--a {
+  transform: translate3d(0, calc(var(--hero-y, 0) * 0.45px), 0);
+}
+.hero__glow--b {
+  transform: translate3d(0, calc(var(--hero-y, 0) * 0.3px), 0);
+}
+.hero__dots {
+  transform: translate3d(0, calc(var(--hero-y, 0) * 0.2px), 0);
+}
+.hero-shape {
+  /* 둥둥 떠다니는 애니메이션은 translate 속성, 패럴렉스는 transform 이라 서로 겹치지 않아요 */
+  transform: translate3d(0, calc(var(--hero-y, 0) * var(--depth, 0.2) * -1px), 0);
+}
+
+/* ───── 4. 스크롤 위치에 따른 변형 ───── */
+/* Hero 글·캐릭터: 내려갈수록 천천히 밀리며 흐려지고, 캐릭터는 살짝 작아짐 */
+.hero__inner {
+  transform: translate3d(0, calc(var(--hero-y, 0) * 0.28px), 0);
+  opacity: calc(1 - var(--hero-y, 0) / 900);
+}
+.hero__stage {
+  scale: calc(1 - var(--hero-y, 0) / 4000);
+}
+
+/* SCROLL DOWN 안내: 스크롤을 시작하면 금방 사라짐 (내려오는 Hero 글과 겹치지 않게) */
+.scroll-down {
+  opacity: clamp(0, calc(0.85 - var(--hero-y, 0) / 160), 0.85);
+}
+.scroll-down:hover {
+  opacity: clamp(0, calc(1 - var(--hero-y, 0) / 160), 1);
+}
+
+/* 상단 스크롤 진행 바: scaleX(0~1) */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--pink), var(--yellow), var(--sky));
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: 0 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* 조금이라도 내려오면 상단 바에 은은한 그림자 */
+.header {
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+html.is-scrolled .header:not(.header--dark) {
+  box-shadow: 0 6px 18px -12px rgba(58, 50, 46, 0.45);
+}
+
+/* ───── 내용만 보기·동작 줄이기: 패럴렉스·변형 없이 고정 (진행 바는 정보라서 유지) ───── */
+html.calm :is(.hero__glow, .hero__dots, .hero-shape, .hero__inner),
+html.calm .reveal {
+  transform: none;
+}
+html.calm .hero__inner { opacity: 1; }
+html.calm .scroll-down { opacity: 0.85; }
+html.calm .hero__stage { scale: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__glow,
+  .hero__dots,
+  .hero-shape,
+  .hero__inner,
+  .reveal {
+    transform: none !important;
+    will-change: auto;
+  }
+  .hero__inner { opacity: 1; }
+  .hero__stage { scale: none; }
+}

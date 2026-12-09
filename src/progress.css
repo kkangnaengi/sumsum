@@ -1,0 +1,250 @@
+/* ─────────────────────────────────────────────────────────────
+   프로그래스 애니메이션 (숫자 세기·화면 감지는 src/hooks/useProgress.js)
+   1) 원형 프로그래스: 홈 Skills (SVG stroke-dashoffset)
+   2) 숫자 카운터: 홈 About 위 "숫자로 보는 나"
+   3) 로딩 스피너 + 스켈레톤: About Me 탭 불러오는 중, 프로젝트 썸네일
+   (스킬 바 + 숫자 세기는 About Me 탭 SkillCard.jsx 의 MUI LinearProgress)
+   ───────────────────────────────────────────────────────────── */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ───── 1. 원형 프로그래스 (홈 Skills) ───── */
+.skill-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+}
+.skill-ring__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* 12시 방향에서 시작 */
+  overflow: visible;
+}
+.skill-ring__track,
+.skill-ring__bar {
+  fill: none;
+  stroke-width: 7;
+}
+.skill-ring__track {
+  stroke: var(--skill-soft);
+}
+.skill-ring__bar {
+  stroke: var(--skill-deep);
+  stroke-linecap: round;
+  stroke-dasharray: 100 100;
+  transition:
+    stroke-dashoffset var(--ring-ms, 1400ms) cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 0.2s;
+}
+/* 시작 전(원 길이 0)에는 둥근 끝 점도 보이지 않게 */
+.skill-ring__bar[style*='stroke-dashoffset: 100'] {
+  opacity: 0;
+}
+.skill-ring .home-skill__icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+}
+.home-skill__level {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───── 2. 숫자 카운터 ───── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0 0 40px;
+  padding: 0;
+  list-style: none;
+}
+.stat {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 22px 12px 18px;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 0 var(--tone-deep);
+  text-align: center;
+}
+.stat__num {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 1;
+  color: var(--tone-deep);
+  font-variant-numeric: tabular-nums;
+}
+.stat__num small {
+  margin-left: 4px;
+  font-size: 0.4em;
+  color: var(--ink-soft);
+}
+.stat__label {
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+@media (max-width: 767.98px) {
+  .stats {
+    gap: 10px;
+  }
+  .stat {
+    padding: 16px 6px 14px;
+    border-radius: 20px;
+  }
+  .stat__label {
+    font-size: 13px;
+  }
+}
+
+/* ───── 3. 로딩 스피너 (팝콘 알갱이 3개) ───── */
+.loading-page {
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 64px) clamp(20px, 5vw, 72px) 80px;
+  text-align: center;
+}
+.spinner {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  animation: spinner-turn 1.6s linear infinite;
+}
+.spinner__kernel {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  background: var(--yellow);
+  border: 2.5px solid var(--ink);
+  border-radius: 50% 50% 45% 45%;
+  transform-origin: 50% 32px;
+  animation: kernel-pop 0.8s ease-in-out infinite;
+}
+.spinner__kernel:nth-child(2) {
+  background: var(--pink);
+  transform: rotate(120deg);
+  animation-delay: 0.15s;
+}
+.spinner__kernel:nth-child(3) {
+  background: var(--sky);
+  transform: rotate(240deg);
+  animation-delay: 0.3s;
+}
+@keyframes spinner-turn {
+  to { rotate: 360deg; }
+}
+@keyframes kernel-pop {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.35; }
+}
+.loading-page__text {
+  margin: 18px 0 40px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+
+/* ───── 3. 스켈레톤 UI ───── */
+.skeleton {
+  display: block;
+  background: linear-gradient(100deg, #ece4d8 30%, #f8f3ea 50%, #ece4d8 70%) 0 0 / 300% 100%;
+  border-radius: 10px;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+.skeleton-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 20px;
+  max-width: 1080px;
+  margin: 0 auto;
+  text-align: left;
+}
+.skeleton-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 22px;
+  background: var(--paper);
+  border: 2.5px solid #e2d9cc;
+  border-radius: var(--radius);
+}
+.skeleton-card--profile {
+  justify-items: center;
+}
+.skeleton-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.skeleton-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.skeleton--circle { width: 96px; height: 96px; border-radius: 50%; }
+.skeleton--line { height: 14px; }
+.skeleton--pill { width: 90px; height: 34px; border-radius: 999px; }
+.skeleton--bar { height: 12px; border-radius: 999px; }
+.w-40 { width: 40%; }
+.w-50 { width: 50%; }
+.w-60 { width: 60%; }
+.w-70 { width: 70%; }
+.w-80 { width: 80%; }
+.w-90 { width: 90%; }
+.w-100 { width: 100%; }
+@media (max-width: 767.98px) {
+  .skeleton-layout,
+  .skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 프로젝트 썸네일: 이미지 도착 전 스켈레톤 → 도착하면 페이드 인 */
+.skeleton--fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+.work-card__thumb-img {
+  opacity: 0;
+}
+.work-card__thumb-img.is-loaded {
+  opacity: 1;
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.4s ease;
+}
+
+/* ───── 동작 줄이기: 움직임 없이 최종 상태만 ───── */
+@media (prefers-reduced-motion: reduce) {
+  .skill-ring__bar { transition: none; }
+  .spinner,
+  .spinner__kernel,
+  .skeleton { animation: none; }
+}
+html.calm .skill-ring__bar { transition: none; }

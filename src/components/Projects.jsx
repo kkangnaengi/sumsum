@@ -4,6 +4,25 @@ import { PROJECTS, STEP_LABELS } from '../content.js';
 import HiddenObject from './HiddenObject.jsx';
 import Section, { Reveal, Todo } from './Section.jsx';
 
+// 썸네일: 이미지가 도착하기 전까지 반짝이는 스켈레톤을 보여 주고, 도착하면 부드럽게 나타납니다
+function ThumbImage({ src }) {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <>
+      {!loaded && <span className="skeleton skeleton--fill" />}
+      <img
+        className={`work-card__thumb-img ${loaded ? 'is-loaded' : ''}`}
+        src={src}
+        alt=""
+        draggable="false"
+        loading="lazy"
+        onLoad={() => setLoaded(true)}
+        ref={(img) => img?.complete && img.naturalWidth > 0 && !loaded && setLoaded(true)}
+      />
+    </>
+  );
+}
+
 function ProjectDialog({ project, onClose }) {
   const ref = useRef(null);
 
@@ -176,7 +195,7 @@ export default function Projects() {
                 data-touch
               >
                 <span className={`work-card__thumb tone-${p.color}${p.thumb ? ' has-image' : ''}`} aria-hidden="true">
-                  {p.thumb && <img className="work-card__thumb-img" src={p.thumb} alt="" draggable="false" loading="lazy" />}
+                  {p.thumb && <ThumbImage src={p.thumb} />}
                   {/* 호버하면 아래에서 올라오는 정보: 주요 기능 3개 + 자세히 보기 */}
                   <span className="work-card__overlay">
                     <span className="work-card__overlay-parts">

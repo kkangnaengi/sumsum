@@ -1612,19 +1612,7 @@ html:has(dialog[open]) .cursor-layer {
   z-index: 1000;
   pointer-events: none;
 }
-.cursor-trail {
-  position: fixed;
-  top: 0;
-  left: 0;
-  margin: 8px 0 0 10px;
-  font-size: 16px;
-  line-height: 1;
-  color: var(--yellow);
-  text-shadow: 0 0 2px var(--ink);
-  will-change: transform;
-}
-.cursor-trail--1 { color: var(--sky); font-size: 12px; }
-.cursor-trail--2 { color: var(--orange); font-size: 9px; }
+/* 트레일·팔로워 동그라미 스타일은 src/cursor.css */
 
 /* 안내 배지 (edle 참고): 커서 오른쪽 아래에 붙어 다닙니다 */
 .cursor-badge-pos {
@@ -1872,12 +1860,6 @@ html.calm .hidden-obj:not(.is-found) {
   display: inline-block;
   padding: 12px 22px;
   font-size: 16px;
-}
-.aboutme-loading {
-  min-height: 100svh;
-  padding-top: calc(var(--header-h) + 120px);
-  text-align: center;
-  color: var(--ink-soft);
 }
 
 @media (max-width: 1024px) {

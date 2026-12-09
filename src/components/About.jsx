@@ -5,11 +5,12 @@ import { BASIC_INFO_LABELS, SKILL_ICONS } from '../aboutMeData.js';
 import { usePortfolio } from '../context/PortfolioContext.jsx';
 import HiddenObject from './HiddenObject.jsx';
 import Kkangnaengi from './Kkangnaengi.jsx';
-import Section, { Todo } from './Section.jsx';
+import Section, { Reveal, Todo } from './Section.jsx';
+import StatsCounter from './StatsCounter.jsx';
 
 const ProfileCard = memo(function ProfileCard({ basicInfo }) {
   return (
-    <aside className="home-profile" aria-label="기본 정보">
+    <Reveal as="aside" variant="left" className="home-profile" aria-label="기본 정보">
       <div className="home-profile__photo">
         {basicInfo.photo ? (
           <img src={basicInfo.photo} alt={`${basicInfo.name} 프로필 사진`} />
@@ -26,7 +27,7 @@ const ProfileCard = memo(function ProfileCard({ basicInfo }) {
           </div>
         ))}
       </dl>
-    </aside>
+    </Reveal>
   );
 });
 
@@ -34,10 +35,16 @@ const StorySummary = memo(function StorySummary({ content }) {
   return (
     <div className="home-story">
       {content.map((c, i) => (
-        <article key={c.id} className={`home-story__item tone-${c.tone} ${i === 0 ? 'is-main' : ''}`}>
+        <Reveal
+          as="article"
+          key={c.id}
+          variant="right"
+          delay={0.12 + i * 0.12}
+          className={`home-story__item tone-${c.tone} ${i === 0 ? 'is-main' : ''}`}
+        >
           <h3>{c.title}</h3>
           <p>{c.summary || <Todo>{c.placeholder}</Todo>}</p>
-        </article>
+        </Reveal>
       ))}
     </div>
   );
@@ -54,6 +61,7 @@ export default function About() {
       lead="당연하게 지나쳤던 것에서 가능성을 발견하고, 누구나 기억할 수 있는 새로운 브랜드 이야기를 만듭니다."
       className="about"
     >
+      <StatsCounter />
       <div className="home-about">
         <ProfileCard basicInfo={homeData.basicInfo} />
         <StorySummary content={homeData.content} />
