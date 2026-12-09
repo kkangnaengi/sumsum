@@ -71,6 +71,20 @@ function useTyping(text, enabled) {
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// "프로젝트 보기": Works 섹션 맨 위(큰 위쪽 여백 포함)가 아니라 제목 바로 위로 이동해서
+// 제목과 프로젝트 카드가 한 화면에 더 많이 보이게 합니다.
+const WORKS_GAP = 20; // 상단 바 아래로 남길 여백(px)
+function scrollToWorks(e) {
+  const section = document.getElementById('works');
+  if (!section) return; // 섹션이 없으면 기본 링크(#works)로 이동
+  e.preventDefault();
+  const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 68;
+  const padTop = parseFloat(getComputedStyle(section).paddingTop) || 0;
+  const top = section.getBoundingClientRect().top + window.scrollY + padTop - headerH - WORKS_GAP;
+  window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  window.history.pushState(null, '', '#works');
+}
+
 export default function Hero() {
   const fancy = useFancyPointer();
   const { calm } = useHidden();
@@ -174,6 +188,7 @@ export default function Hero() {
               >
                 <Button
                   href="#works"
+                  onClick={scrollToWorks}
                   className="hero-btn hero-btn--primary"
                   endIcon={<ArrowForwardRounded />}
                   fullWidth={L.cta.fullWidth}
