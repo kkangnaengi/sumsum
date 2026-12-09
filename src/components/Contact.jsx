@@ -45,7 +45,7 @@ export default function Contact() {
       <footer className="footer">
         <p className="footer__line">
           <span>
-            {SITE.siteName} · {SITE.concept}
+            {SITE.siteName}
           </span>
           <span>{CONTACT.email ?? '연락처 준비 중'}</span>
         </p>

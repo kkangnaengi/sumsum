@@ -10,12 +10,17 @@ const INK = '#3A322E';
 const BRUSH = 30;
 
 export default function ScratchReveal({ words }) {
-  const { calm } = useHidden();
+  const { calm, resetCount } = useHidden();
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const last = useRef(null);
   const [cleared, setCleared] = useState(false);
   const showCover = !calm && !cleared;
+
+  // 로고(숨숨)를 누르면 덮개를 다시 씌웁니다
+  useEffect(() => {
+    if (resetCount > 0) setCleared(false);
+  }, [resetCount]);
 
   useEffect(() => {
     if (!showCover) return undefined;
@@ -70,7 +75,7 @@ export default function ScratchReveal({ words }) {
     const ro = new ResizeObserver(paint);
     ro.observe(wrap);
     return () => ro.disconnect();
-  }, [showCover]);
+  }, [showCover, resetCount]);
 
   const scratch = (e) => {
     const canvas = canvasRef.current;

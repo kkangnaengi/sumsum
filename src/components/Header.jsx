@@ -43,8 +43,8 @@ export default function Header({ page = 'home' }) {
       <a
         href="#hero"
         className="header__logo"
-        onClick={() => found.length > 0 && reset()}
-        title="처음으로 (숨은 오브젝트 찾기 다시 시작)"
+        onClick={reset}
+        title="처음으로 (숨은 오브젝트 찾기·긁기 다시 시작)"
         data-interactive
       >
         <span className="header__logo-text">{SITE.logo}</span>

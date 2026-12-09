@@ -23,6 +23,8 @@ export function HiddenProvider({ children }) {
   const [toast, setToast] = useState(null);
   const [showFinal, setShowFinal] = useState(false);
   const [hintId, setHintId] = useState(null);
+  // 로고를 누를 때마다 1씩 늘어남 → 드래그 리빌 같은 다른 놀이도 이 값을 보고 처음 상태로 돌아갑니다
+  const [resetCount, setResetCount] = useState(0);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(found));
@@ -64,6 +66,7 @@ export function HiddenProvider({ children }) {
   const reset = useCallback(() => {
     setFound([]);
     setShowFinal(false);
+    setResetCount((n) => n + 1);
     setToast('처음부터 다시 찾아보세요!');
   }, []);
 
@@ -72,6 +75,7 @@ export function HiddenProvider({ children }) {
       found,
       find,
       reset,
+      resetCount,
       calm,
       setCalm,
       toast,
@@ -80,7 +84,7 @@ export function HiddenProvider({ children }) {
       setShowFinal,
       complete: found.length === OBJECTS.length,
     }),
-    [found, find, reset, calm, toast, hintId, showFinal],
+    [found, find, reset, resetCount, calm, toast, hintId, showFinal],
   );
 
   return <HiddenContext.Provider value={value}>{children}</HiddenContext.Provider>;
