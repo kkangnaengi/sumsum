@@ -657,52 +657,93 @@ p {
   animation: arrow-bob 1.4s ease-in-out infinite;
 }
 
-/* 드래그 리빌 */
+/* 드래그 리빌: 크림색 스티커 보드 + 파스텔 단어 스티커 (사이트의 코코아 테두리 스타일과 통일) */
 .scratch {
   position: relative;
   margin-top: 34px;
   max-width: 520px;
   min-height: 140px;
+  border: 2.5px solid var(--ink);
   border-radius: var(--radius);
-  background: var(--yellow);
+  background:
+    radial-gradient(circle, rgba(244, 167, 181, 0.35) 2px, transparent 2.5px) 0 0 / 22px 22px,
+    var(--paper);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
   color: var(--ink);
 }
 .scratch__bubble {
-  top: -22px;
+  top: -24px;
   right: 18px;
   z-index: 3;
   background: var(--pink);
+  border: 2px solid var(--ink);
 }
 .scratch__bubble::after {
-  border-top-color: var(--pink);
+  bottom: -9px;
+  border-top-color: var(--ink);
 }
 .scratch__words {
   display: flex;
   flex-wrap: wrap;
   align-content: center;
   justify-content: center;
-  gap: 10px 14px;
+  gap: 12px 14px;
   min-height: 140px;
   margin: 0;
   padding: 26px;
   list-style: none;
 }
 .scratch__word {
-  font-family: var(--font-display);
-  font-size: 26px;
-  padding: 2px 14px;
+  --tilt: -3deg;
+  position: relative;
+  padding: 3px 16px 4px;
+  border: 2px solid var(--ink);
   border-radius: 999px;
-  background: var(--cream);
+  background: var(--yellow);
+  box-shadow: 0 3px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: 24px;
+  transform: rotate(var(--tilt));
+  transition: transform 0.35s var(--ease-pop);
 }
-.scratch__word--1 { background: var(--pink); transform: rotate(-4deg); }
-.scratch__word--2 { background: var(--sky); transform: rotate(3deg); }
-.scratch__word--3 { background: var(--orange); transform: rotate(-2deg); }
+/* 왼쪽 위 반짝 점: 팝콘 알갱이처럼 동글동글 */
+.scratch__word::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 9px;
+  width: 6px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  transform: rotate(-25deg);
+}
+.scratch__word:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.08);
+}
+.scratch__word:nth-child(6n + 2) { --tilt: 4deg; background: var(--pink); }
+.scratch__word:nth-child(6n + 3) { --tilt: -2deg; background: var(--sky); }
+.scratch__word:nth-child(6n + 4) { --tilt: 3deg; background: var(--mint); }
+.scratch__word:nth-child(6n + 5) { --tilt: -4deg; background: var(--lavender); }
+.scratch__word:nth-child(6n) { --tilt: 2deg; background: var(--orange); }
+.scratch.is-open .scratch__word {
+  animation: word-pop 0.5s var(--ease-pop) backwards;
+}
+.scratch.is-open .scratch__word:nth-child(2) { animation-delay: 0.06s; }
+.scratch.is-open .scratch__word:nth-child(3) { animation-delay: 0.12s; }
+.scratch.is-open .scratch__word:nth-child(4) { animation-delay: 0.18s; }
+.scratch.is-open .scratch__word:nth-child(5) { animation-delay: 0.24s; }
+.scratch.is-open .scratch__word:nth-child(6) { animation-delay: 0.3s; }
+@keyframes word-pop {
+  from { transform: rotate(var(--tilt)) scale(0.3); opacity: 0; }
+  to { transform: rotate(var(--tilt)) scale(1); opacity: 1; }
+}
 .scratch__cover {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: var(--radius);
+  border-radius: calc(var(--radius) - 2px);
   touch-action: none;
   cursor: grab;
 }
@@ -1134,6 +1175,33 @@ p {
 .work-card__thumb-no {
   font-family: var(--font-display);
   font-size: 18px;
+}
+/* 썸네일 이미지가 있는 카드: 사진을 꽉 채우고 번호만 작은 딱지로 */
+.work-card__thumb.has-image {
+  padding: 14px;
+  border: 2px solid var(--ink);
+}
+.work-card__thumb.has-image::after {
+  display: none;
+}
+.work-card__thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+  user-select: none;
+}
+.work-card__thumb.has-image .work-card__thumb-no {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  padding: 2px 12px;
+  background: var(--tone, var(--cream));
+  border: 2px solid var(--ink);
+  border-radius: 999px;
 }
 .work-card__thumb-title {
   position: relative;

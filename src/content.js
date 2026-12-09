@@ -4,6 +4,10 @@
 // (기획서 8장 "확인 필요 항목" 참고)
 // ─────────────────────────────────────────────────────────────
 
+// 프로젝트 썸네일: 지금은 배포된 사이트의 첫 화면(로그인 화면)을 찍은 임시 이미지입니다.
+import ttojjikThumb from './assets/thumbs/ttojjik.png';
+import wagleThumb from './assets/thumbs/wagle.png';
+
 export const SITE = {
   // 사이트 이름 "숨숨": 숨은 것을 숨김없이 (바꿀 때는 index.html 의 <title> 도 함께)
   logo: '숨숨',
@@ -159,6 +163,7 @@ export const PROJECTS = [
     oneLine: '90년대 천리안·PC통신 감성을 되살린 커뮤니티',
     insight: '말투, 메뉴 이름, 알림까지 하나의 콘셉트로 일관되게 확장했습니다.',
     link: 'https://kkangnaengi.github.io/my-community/',
+    thumb: wagleThumb, // (임시) 비우면 색 카드로 보입니다
     color: 'sky',
     parts: ['게시판', '모임', '사진첩', '명예의전당', '방명록(삐삐 알림)', '마이페이지', '비회원 입장'],
     steps: {
@@ -180,6 +185,7 @@ export const PROJECTS = [
     oneLine: '스크린샷을 모아 두는 모바일 스크랩북 + 커뮤니티 앱',
     insight: '"또 찍었어?"라는 일상 말투에서 이름과 마스코트를 끌어냈습니다.',
     link: 'https://kkangnaengi.github.io/my-appcommunity/',
+    thumb: ttojjikThumb, // (임시) 비우면 색 카드로 보입니다
     color: 'pink',
     parts: ['스크린샷 보관함', '커뮤니티 글', '검색', '마이페이지', "마스코트 쥐 '또찌'"],
     steps: {

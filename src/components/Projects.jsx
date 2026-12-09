@@ -174,9 +174,10 @@ export default function Projects() {
                 aria-haspopup="dialog"
                 data-interactive
               >
-                <span className={`work-card__thumb tone-${p.color}`} aria-hidden="true">
+                <span className={`work-card__thumb tone-${p.color}${p.thumb ? ' has-image' : ''}`} aria-hidden="true">
+                  {p.thumb && <img className="work-card__thumb-img" src={p.thumb} alt="" draggable="false" loading="lazy" />}
                   <span className="work-card__thumb-no">{p.no}</span>
-                  <span className="work-card__thumb-title">{p.titleEn}</span>
+                  {!p.thumb && <span className="work-card__thumb-title">{p.titleEn}</span>}
                 </span>
                 <span className="work-card__labels">
                   {p.labels.map((l) => (
