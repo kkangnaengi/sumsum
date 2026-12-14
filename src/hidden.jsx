@@ -12,7 +12,8 @@ const HiddenContext = createContext(null);
 
 export function HiddenProvider({ children }) {
   const [found, setFound] = useState([]);
-  const [calm, setCalm] = useState(() => localStorage.getItem(CALM_KEY) === '1');
+  // '내용만 보기' 버튼은 없앴습니다. 예전에 켜 둔 기록이 남아 있어도 항상 효과를 켠 상태로 시작합니다.
+  const [calm, setCalm] = useState(false);
   const [toast, setToast] = useState(null);
   const [showFinal, setShowFinal] = useState(false);
   const [hintId, setHintId] = useState(null);
@@ -24,7 +25,7 @@ export function HiddenProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(CALM_KEY, calm ? '1' : '0');
+    localStorage.removeItem(CALM_KEY);
     document.documentElement.classList.toggle('calm', calm);
   }, [calm]);
 

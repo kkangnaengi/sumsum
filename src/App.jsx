@@ -8,6 +8,7 @@ import LoadingSkeleton from './components/LoadingSkeleton.jsx';
 import Hero from './components/Hero.jsx';
 import Projects from './components/Projects.jsx';
 import Skills from './components/Skills.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
 import { PortfolioProvider } from './context/PortfolioContext.jsx';
 import { HiddenProvider } from './hidden.jsx';
 
@@ -37,6 +38,7 @@ export default function App() {
   }, [page]);
 
   return (
+    <ThemeProvider>
     <HiddenProvider>
       <PortfolioProvider>
         {/* 스크롤 진행 바: 페이지를 얼마나 내려왔는지 (scrollFx.js 의 --scroll-progress) */}
@@ -65,5 +67,6 @@ export default function App() {
         <Cursor />
       </PortfolioProvider>
     </HiddenProvider>
+    </ThemeProvider>
   );
 }

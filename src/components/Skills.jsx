@@ -3,16 +3,15 @@
 import { memo } from 'react';
 import { SKILL_ICONS, getCategory } from '../aboutMeData.js';
 import { usePortfolio } from '../context/PortfolioContext.jsx';
-import { useCountUp, useInView } from '../hooks/useProgress.js';
+import { useInView } from '../hooks/useProgress.js';
 import HiddenObject from './HiddenObject.jsx';
 import Section from './Section.jsx';
 
-const RING_MS = 1400; // 원이 그려지는 시간 = 숫자 세는 시간
+const RING_MS = 1400; // 원이 그려지는 시간 
 
 const SkillTile = memo(function SkillTile({ skill, start }) {
   const { deep, soft } = getCategory(skill.category);
   const tipId = `skill-tip-${skill.id}`;
-  const count = useCountUp(skill.level, start, RING_MS);
   return (
     <li
       className="home-skill"
@@ -42,9 +41,6 @@ const SkillTile = memo(function SkillTile({ skill, start }) {
         <span className="home-skill__icon">{SKILL_ICONS[skill.icon] ?? '✨'}</span>
       </span>
       <span className="home-skill__name">{skill.name}</span>
-      <span className="home-skill__level" aria-label={`숙련도 ${skill.level}%`}>
-        {count}%
-      </span>
     </li>
   );
 });

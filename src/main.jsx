@@ -8,6 +8,8 @@ import './interactions.css';
 import './progress.css';
 import './scroll.css';
 import './cursor.css';
+import './role.css';
+import './theme.css';
 import App from './App.jsx';
 import { setupInteractions } from './interactions.js';
 import { setupScrollFx } from './scrollFx.js';

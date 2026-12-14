@@ -16,6 +16,7 @@ import { useFancyPointer, useHidden } from '../hidden.jsx';
 import aboutMeTheme from './aboutme/theme.js';
 import HiddenObject from './HiddenObject.jsx';
 import Kkangnaengi from './Kkangnaengi.jsx';
+import RoleTyper from './RoleTyper.jsx';
 import ScratchReveal from './ScratchReveal.jsx';
 import { useHeroLayout } from './heroLayout.js';
 
@@ -173,6 +174,7 @@ export default function Hero() {
                   </span>
                 ))}
               </Box>
+              <RoleTyper roles={HERO.roles} />
               <Box component="p" className="hero__sub" sx={L.sub}>
                 {HERO.sub}
               </Box>
@@ -232,6 +234,7 @@ export default function Hero() {
             </Grid>
 
             <Grid size={L.columns[1]} sx={{ order: isMobile ? -1 : 0, pt: isMobile ? '36px' : '40px' }} className="hero__stage">
+              <div className="hero__figure" style={{ width: L.charWidth }}>
               <span className="bubble hero__bubble" key={step} aria-live="polite">
                 {current.say}
               </span>
@@ -239,7 +242,6 @@ export default function Hero() {
                 type="button"
                 ref={charRef}
                 className="hero__char"
-                style={{ width: L.charWidth }}
                 onClick={() => {
                   setStep((s) => (s + 1) % STEPS.length);
                   setBounce((b) => b + 1);
@@ -259,6 +261,7 @@ export default function Hero() {
                 </span>
                 <span className="hero__ground" aria-hidden="true" />
               </button>
+              </div>
             </Grid>
           </Grid>
         </Container>

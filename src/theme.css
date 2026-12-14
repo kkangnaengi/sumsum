@@ -1,0 +1,136 @@
+/* 해/달 토글 스위치 */
+.theme-toggle {
+  position: relative;
+  flex: none;
+  width: 80px;
+  height: 42px;
+  padding: 0;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: #ffe9a8;
+  color: #3a322e;
+  cursor: pointer;
+  transition: background-color 0.4s, color 0.4s;
+}
+.theme-toggle.is-dark { background: #3b3a5e; color: #f8de8a; }
+.theme-toggle:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.theme-toggle__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.theme-toggle.is-dark .theme-toggle__knob { transform: translateX(38px); }
+.theme-toggle__knob svg { overflow: visible; }
+/* 광선은 달이 되면 줄어들며 사라지고, 가리는 원이 들어와 초승달이 됨 */
+.tt-rays { transform-origin: 12px 12px; transition: transform 0.45s, opacity 0.3s; }
+.theme-toggle.is-dark .tt-rays { transform: rotate(60deg) scale(0.4); opacity: 0; }
+.tt-core { transform-origin: 12px 12px; transition: transform 0.45s; }
+.theme-toggle.is-dark .tt-core { transform: scale(1.35); }
+.tt-bite { transform: translate(14px, -14px); transition: transform 0.45s cubic-bezier(0.34, 1.2, 0.64, 1); }
+.theme-toggle.is-dark .tt-bite { transform: translate(-8px, 6px); }
+.theme-toggle__stars {
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.theme-toggle.is-dark .theme-toggle__stars { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle, .theme-toggle__knob, .tt-rays, .tt-core, .tt-bite { transition: none; }
+}
+
+/* 헤더: 토글은 왼쪽 묶음 끝에, 연락하기·메뉴는 오른쪽 끝에 (사이를 자석 범위 70px 보다 넓게) */
+.header > .theme-toggle { margin-left: auto; }
+@media (min-width: 768px) {
+  .header > .theme-toggle + .header__actions { margin-left: 14px; }
+}
+@media (max-width: 767.98px) {
+  .header > .theme-toggle + .header__actions { margin-left: 8px; }
+}
+
+/* ── 스크롤 스냅: 홈에서 섹션이 한 화면씩 딱딱 멈춤 ──
+   (섹션이 화면보다 길면 그 안에서는 자유롭게 스크롤되고, 끝에 닿으면 다음 섹션으로 맞춰짐) */
+html:has(#hero) { scroll-snap-type: y mandatory; }
+html:has(#hero) #hero,
+html:has(#hero) main > .section,
+html:has(#hero) .contact {
+  scroll-snap-align: start;
+}
+html:has(#hero) main > .section,
+html:has(#hero) .contact {
+  /* 위 고정 바(헤더) 아래 보이는 영역과 딱 같은 높이 → 가운데 맞춤이 눈에 보이는 영역 기준이 됨 */
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* 내용이 짧으면 화면 가운데에, 위아래 여백 균등 */
+}
+html:has(#hero) main > .section > .section__inner { width: 100%; }
+/* 위·아래 여백을 똑같이 줄여서(원래는 위쪽 여백이 커서 내용이 아래로 쏠려 보였음) 가운데에 오게 */
+html:has(#hero) main > .section,
+html:has(#hero) .contact {
+  padding-block: clamp(28px, 5vh, 56px);
+}
+html:has(#hero) .footer { scroll-snap-align: end; }
+@media (prefers-reduced-motion: reduce) {
+  html:has(#hero) { scroll-snap-type: none; }
+}
+
+/* 늘 어두운 면(Hero·푸터·마지막 메시지)은 다크 모드에서도 원래 라이트 색 변수를 그대로 씁니다
+   → 안의 글씨·종이 상자·말풍선이 원래 모습 그대로 */
+.hero,
+.footer,
+.final {
+  --ink: #3a322e;
+  --ink-2: #4d433e;
+  --ink-soft: #5f544c;
+  --cream: #fbf7ef;
+  --paper: #fffdf8;
+  --pink-deep: #c4687b;
+}
+
+/* ── 다크 모드의 첫 화면: 갈색 → 깊은 밤하늘 (토글을 눌렀을 때 첫 화면에서도 바뀐 게 보이게) ── */
+.hero { transition: background-color 0.6s; }
+:root[data-theme='dark'] .hero {
+  background:
+    radial-gradient(120% 80% at 50% 120%, #2f2a52 0%, transparent 60%),
+    linear-gradient(160deg, #1c1830 0%, #131021 55%, #0d0b18 100%);
+}
+:root[data-theme='dark'] .hero__glow--a { background: var(--sky); opacity: 0.2; }
+:root[data-theme='dark'] .hero__glow--b { background: var(--lavender); opacity: 0.22; }
+:root[data-theme='dark'] .hero__dots {
+  background-image: radial-gradient(rgba(214, 224, 255, 0.28) 1.4px, transparent 1.6px);
+}
+:root[data-theme='dark'] .header--dark { background: rgba(19, 16, 33, 0.82); }
+:root[data-theme='dark'] .footer,
+:root[data-theme='dark'] .final { background: #131021; }
+
+/* ── 스크롤바: 페이지·팝업 모두 사이트 색에 맞춘 가는 막대로 통일 ── */
+html,
+.project-dialog__body {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink) transparent;
+}
+html::-webkit-scrollbar,
+.project-dialog__body::-webkit-scrollbar { width: 10px; }
+html::-webkit-scrollbar-track,
+.project-dialog__body::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb,
+.project-dialog__body::-webkit-scrollbar-thumb {
+  background: var(--pink);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+/* 팝업 안쪽 막대는 위·아래 둥근 모서리에서 살짝 안쪽으로 */
+.project-dialog__body { padding-right: clamp(22px, 4.2vw, 40px); }
+.project-dialog__body::-webkit-scrollbar-thumb { background-color: var(--tone); }
+.project-dialog__body { scrollbar-color: var(--tone) transparent; }

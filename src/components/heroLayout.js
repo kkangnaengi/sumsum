@@ -13,15 +13,15 @@ export const HERO_QUERIES = {
 export const HERO_LAYOUT = {
   desktop: {
     padX: '72px',
-    padTop: 'calc(var(--header-h) + 40px)',
-    padBottom: '120px',
+    padTop: 'calc(var(--header-h) + 34px)',
+    padBottom: '84px',
     columns: [7, 5], // 글 : 캐릭터
     columnGap: 6, // MUI 간격 단위 (1 = 8px)
     // 헤드라인: 데스크톱은 h1 크기
-    title: { fontSize: 'clamp(60px, 5.4vw, 78px)', lineHeight: 1.16 },
-    eyebrow: { fontSize: '15px', mb: '22px' },
-    sub: { fontSize: '21px', lineHeight: 1.65, mt: '28px' },
-    cta: { direction: 'row', mt: '32px', gap: '14px', fullWidth: false, height: '54px', fontSize: '19px' },
+    title: { fontSize: 'clamp(38px, min(5.4vw, 6.6vh), 78px)', lineHeight: 1.16 },
+    eyebrow: { fontSize: '15px', mb: '14px' },
+    sub: { fontSize: 'clamp(16px, 2.4vh, 21px)', lineHeight: 1.6, mt: '14px' },
+    cta: { direction: 'row', mt: '22px', gap: '14px', fullWidth: false, height: '54px', fontSize: '19px' },
     social: 48,
     charWidth: '440px',
   },

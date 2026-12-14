@@ -15,9 +15,28 @@
   --ink: #3a322e;
   --ink-2: #4d433e;
   --ink-soft: #5f544c;
+  --dark: #3a322e; /* 테마와 상관없이 늘 어두운 면(Hero·푸터) */
+  --light-text: #fbf7ef; /* 늘 어두운 면 위의 글씨 */
+  --on-color: #3a322e; /* 파스텔 색 면 위의 글씨 */
+  --header-bg: rgba(251, 247, 239, 0.88);
+  /* 카드 속 연한 바탕(soft)과 강조 글씨(deep): 다크 모드에서 같이 바뀜 */
+  --soft-orange: #fce0c4;
+  --deep-orange: #b8632a;
+  --soft-blue: #daeaf6;
+  --deep-blue: #3f78a8;
+  --soft-pink: #fbd5dc;
+  --deep-pink: #c4687b;
+  --soft-green: #d8eedf;
+  --deep-green: #4f8a5f;
+  --soft-purple: #e5ddf5;
+  --deep-purple: #7a62b0;
+  --soft-yellow: #fff3cc;
+  --deep-yellow: #a8791a;
+  --soft-gray: #ece6dc;
+  --deep-gray: #5f544c;
 
   /* 섹션별 배경색 */
-  --bg-hero: var(--ink);
+  --bg-hero: var(--dark);
   --bg-about: #f9e0e6;
   --bg-skills: #fbecc4;
   --bg-works: #d9e9f6;
@@ -31,6 +50,45 @@
   --shadow: 0 6px 0 var(--ink);
   --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
   --header-h: 68px;
+}
+
+
+/* ── 다크 모드: 색 변수만 바꿉니다 (index.html 의 짧은 스크립트가 첫 화면 전에 data-theme 을 달아 깜빡임 방지) ── */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #f3ebe0;
+  --ink-2: #e2d8cb;
+  --ink-soft: #c9bdb0;
+  --pink-deep: #ee95aa;
+  --cream: #211c19;
+  --paper: #2d2723;
+  --bg-about: #4a3139;
+  --bg-skills: #4a4128;
+  --bg-works: #2b3b4a;
+  --bg-contact: #3a3450;
+  --header-bg: rgba(33, 28, 25, 0.88);
+  --soft-orange: #54402c;
+  --deep-orange: #f0a572;
+  --soft-blue: #2f4254;
+  --deep-blue: #8dbde6;
+  --soft-pink: #54323b;
+  --deep-pink: #ee95aa;
+  --soft-green: #2c4636;
+  --deep-green: #8fd0a0;
+  --soft-purple: #3d3556;
+  --deep-purple: #bba6ea;
+  --soft-yellow: #554a28;
+  --deep-yellow: #e8c15a;
+  --soft-gray: #3a342f;
+  --deep-gray: #c9bdb0;
+}
+:root[data-theme='light'] { color-scheme: light; }
+/* 테마를 누른 순간에만 잠깐 붙여서 색이 부드럽게 바뀌게 함 (평소 호버·애니메이션과 안 겹치게) */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, fill 0.45s ease, stroke 0.45s ease, box-shadow 0.45s ease !important;
 }
 
 *,
@@ -111,10 +169,10 @@ p {
 }
 
 /* 톤(색) 헬퍼 */
-.tone-pink { --tone: var(--pink); --tone-soft: #fbdde3; --tone-deep: #c4687b; }
-.tone-yellow { --tone: var(--yellow); --tone-soft: #fcefc4; --tone-deep: #a8791a; }
-.tone-sky { --tone: var(--sky); --tone-soft: #dcebf6; --tone-deep: #3f78a8; }
-.tone-orange { --tone: var(--orange); --tone-soft: #fce6d0; --tone-deep: #b8632a; }
+.tone-pink { --tone: var(--pink); --tone-soft: var(--soft-pink); --tone-deep: var(--deep-pink); }
+.tone-yellow { --tone: var(--yellow); --tone-soft: var(--soft-yellow); --tone-deep: var(--deep-yellow); }
+.tone-sky { --tone: var(--sky); --tone-soft: var(--soft-blue); --tone-deep: var(--deep-blue); }
+.tone-orange { --tone: var(--orange); --tone-soft: var(--soft-orange); --tone-deep: var(--deep-orange); }
 
 /* 말풍선 */
 .bubble {
@@ -191,14 +249,14 @@ p {
   gap: 16px;
   height: var(--header-h);
   padding: 0 clamp(16px, 3vw, 40px);
-  background: rgba(251, 247, 239, 0.88);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   color: var(--ink);
   transition: background 0.3s, color 0.3s;
 }
 .header--dark {
   background: rgba(58, 50, 46, 0.82);
-  color: var(--cream);
+  color: var(--light-text);
 }
 .header__logo {
   position: relative;
@@ -262,7 +320,7 @@ p {
 .progress--done {
   cursor: pointer;
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-color);
 }
 .progress__slots {
   display: flex;
@@ -308,12 +366,12 @@ p {
 .chip[aria-pressed='true'] {
   background: var(--sky);
   border-color: var(--sky);
-  color: var(--ink);
+  color: var(--on-color);
 }
 .chip--solid {
   background: var(--pink);
   border-color: var(--pink);
-  color: var(--ink);
+  color: var(--on-color);
 }
 
 .burger {
@@ -344,7 +402,7 @@ p {
   width: min(420px, 100%);
   padding: 24px;
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-color);
   border-radius: 0 0 0 var(--radius);
   animation: slide-in 0.35s var(--ease-pop);
 }
@@ -562,7 +620,7 @@ p {
 .hero__cta .hero-btn--primary {
   padding-inline: 30px 24px;
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-color);
   border: 2.5px solid var(--ink);
   box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(248, 222, 138, 0.55);
   animation: cta-glow 2.4s 2.2s ease-out infinite;
@@ -595,7 +653,7 @@ p {
   transition: transform 0.3s var(--ease-pop), background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 .hero__cta .hero-social:hover {
-  color: var(--ink);
+  color: var(--on-color);
   background: var(--pink);
   border-color: var(--ink);
   transform: translateY(-3px) rotate(8deg);
@@ -617,10 +675,24 @@ p {
   place-items: center;
   animation: rise 0.9s 0.2s var(--ease-pop) both;
 }
+/* 캐릭터 + 말풍선 묶음: 말풍선이 캐릭터 머리 바로 위, 가운데에 오도록 이 묶음 기준으로 놓습니다 */
+.hero__figure {
+  position: relative;
+  max-width: 100%;
+}
+.hero__figure > .hero__char { width: 100%; }
 .hero__bubble {
-  top: 0;
-  left: 14%;
+  top: -2%;
+  left: 0;
+  right: 0;
+  width: max-content;
+  margin-inline: auto;
+  transform: translateY(-100%); /* 풍선 아래 꼬리가 머리 위쪽에 닿게 */
   z-index: 2;
+}
+.hero__bubble::after {
+  left: 50%;
+  margin-left: -9px;
 }
 .hero__char {
   position: relative;
@@ -712,9 +784,9 @@ p {
 /* 드래그 리빌: 크림색 스티커 보드 + 파스텔 단어 스티커 (사이트의 코코아 테두리 스타일과 통일) */
 .scratch {
   position: relative;
-  margin-top: 34px;
+  margin-top: 30px;
   max-width: 520px;
-  min-height: 140px;
+  min-height: 120px;
   border: 2.5px solid var(--ink);
   border-radius: var(--radius);
   background:
@@ -869,7 +941,7 @@ p {
   transform: translateX(-50%);
   /* 찾은 뒤 아래에 붙는 의미 딱지: 발견 알림과 같은 민트 스티커 */
   background: var(--mint);
-  color: var(--ink);
+  color: var(--on-color);
   border: 1.5px solid var(--ink);
   border-radius: 999px;
   box-shadow: 0 2px 0 var(--ink);
@@ -1024,6 +1096,7 @@ p {
   padding: 28px 30px;
   background: var(--tone-soft);
 }
+:root[data-theme='dark'] .home-story__item.is-main { background: var(--paper); } /* 다크 모드: 다른 카드와 같은 갈색 바탕 */
 .home-story__item.is-main h3 { font-size: 28px; }
 .home-story__item.is-main p { font-size: 18px; color: var(--ink); }
 .home-about__foot {
@@ -1283,12 +1356,13 @@ p {
 .work-card--empty {
   cursor: default;
 }
-/* 준비 중 카드: 하늘색 섹션 배경과 겹치지 않게 흰 바탕 + 연보라 사선 + 점선 테두리 */
+/* 준비 중 카드: 라이트는 흰 바탕 + 연보라 사선, 다크는 단색 + 점선 테두리 */
 .work-card--empty .work-card__thumb {
   background: repeating-linear-gradient(-45deg, var(--paper) 0 14px, #efe9fa 14px 28px);
   border: 2.5px dashed rgba(58, 50, 46, 0.45);
   color: var(--ink-soft);
 }
+:root[data-theme='dark'] .work-card--empty .work-card__thumb { background: var(--paper); border-color: rgba(243, 235, 224, 0.4); }
 .work-card--empty .work-card__thumb::after { display: none; }
 .works__puzzle {
   top: -64px;
@@ -1305,6 +1379,8 @@ p {
   border-radius: var(--radius);
   background: var(--cream);
   color: var(--ink);
+  /* 스크롤바가 팝업 모서리·위쪽 색 띠 밖으로 삐져나오지 않게: 팝업 자체는 자르고, 안쪽 내용이 스크롤됨 */
+  overflow: hidden;
 }
 .project-dialog::backdrop,
 .final::backdrop {
@@ -1317,6 +1393,9 @@ p {
 }
 .project-dialog__body {
   position: relative;
+  max-height: calc(100svh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: clamp(28px, 5vw, 48px);
   border-top: 14px solid var(--tone);
 }
@@ -1442,8 +1521,8 @@ p {
   justify-content: space-between;
   gap: 12px 24px;
   padding: 32px clamp(20px, 5vw, 72px);
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--dark);
+  color: var(--light-text);
   font-size: 14px;
 }
 .footer__line {
@@ -1478,7 +1557,7 @@ p {
   /* 발견 알림: 민트 스티커 (어느 섹션 배경색·노란 요소와도 겹치지 않는 색 + 코코아 테두리) */
   padding: 11px 22px;
   background: var(--mint);
-  color: var(--ink);
+  color: var(--on-color);
   border: 2.5px solid var(--ink);
   border-radius: 999px;
   box-shadow: 0 5px 0 var(--ink);
@@ -1490,8 +1569,8 @@ p {
 
 /* 최종 메시지 */
 .final {
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--dark);
+  color: var(--light-text);
   text-align: center;
 }
 .final__body {
@@ -1562,7 +1641,7 @@ p {
 }
 .final .btn {
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-color);
 }
 .final .btn--ghost {
   background: transparent;

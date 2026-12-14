@@ -80,15 +80,15 @@ export const SKILL_ICONS = {
 
 /** 카테고리 순서와 색 (deep: 글씨·바, soft: 바 바탕) — 사이트 파스텔에 맞춤 */
 export const SKILL_CATEGORIES = [
-  { name: 'Frontend', label: '프론트엔드', deep: '#b8632a', soft: '#fce0c4' },
-  { name: 'Framework', label: '프레임워크', deep: '#3f78a8', soft: '#daeaf6' },
-  { name: 'Design', label: '디자인', deep: '#c4687b', soft: '#fbd5dc' },
-  { name: 'Backend', label: '백엔드', deep: '#4f8a5f', soft: '#d8eedf' },
-  { name: '도구 & 기타', label: '도구 & 기타', deep: '#7a62b0', soft: '#e5ddf5' },
+  { name: 'Frontend', label: '프론트엔드', deep: 'var(--deep-orange)', soft: 'var(--soft-orange)' },
+  { name: 'Framework', label: '프레임워크', deep: 'var(--deep-blue)', soft: 'var(--soft-blue)' },
+  { name: 'Design', label: '디자인', deep: 'var(--deep-pink)', soft: 'var(--soft-pink)' },
+  { name: 'Backend', label: '백엔드', deep: 'var(--deep-green)', soft: 'var(--soft-green)' },
+  { name: '도구 & 기타', label: '도구 & 기타', deep: 'var(--deep-purple)', soft: 'var(--soft-purple)' },
 ];
 
 export const getCategory = (name) =>
-  SKILL_CATEGORIES.find((c) => c.name === name) ?? { name, label: name, deep: '#5f544c', soft: '#ece6dc' };
+  SKILL_CATEGORIES.find((c) => c.name === name) ?? { name, label: name, deep: 'var(--deep-gray)', soft: 'var(--soft-gray)' };
 
 /** "스킬 추가"에서 고를 수 있는 기술 (숙련도는 추가할 때 정함) */
 export const SKILL_TEMPLATES = [

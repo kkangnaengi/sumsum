@@ -157,7 +157,7 @@
   align-self: flex-start;
   padding: 4px 14px;
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-color);
   border: 2px solid var(--ink);
   border-radius: 999px;
   font-family: var(--font-display);

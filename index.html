@@ -7,6 +7,16 @@
     <meta name="theme-color" content="#3A322E" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>숨숨</title>
+    <script>
+      /* 첫 화면이 그려지기 전에 테마를 정해서 깜빡임을 막습니다 (저장된 선택 → 없으면 시스템 설정) */
+      (function () {
+        try {
+          var saved = localStorage.getItem('find-the-hidden:theme');
+          var mode = saved === 'dark' || saved === 'light' ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = mode;
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -3,10 +3,11 @@ import { useEffect, useRef, useState } from 'react';
 import { NAV, OBJECTS, SITE } from '../content.js';
 import { useHidden } from '../hidden.jsx';
 import Kkangnaengi from './Kkangnaengi.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
 import ObjectIcon from './ObjectIcon.jsx';
 
 export default function Header({ page = 'home' }) {
-  const { found, calm, setCalm, complete, setShowFinal, reset } = useHidden();
+  const { found, complete, setShowFinal, reset } = useHidden();
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(true);
   const menuRef = useRef(null);
@@ -73,17 +74,10 @@ export default function Header({ page = 'home' }) {
         </span>
       </button>
 
+      {/* 연락하기 버튼과 떨어뜨려 둠: 커서가 가까이 가면 버튼이 끌려오는 효과(70px)가 토글 쪽에서 안 걸리게 */}
+      <ThemeToggle />
+
       <div className="header__actions">
-        <button
-          type="button"
-          className="chip header__calm"
-          aria-pressed={calm}
-          onClick={() => setCalm(!calm)}
-          title="움직임을 끄고, 숨은 오브젝트를 모두 드러내 내용만 빠르게 봅니다"
-          data-interactive
-        >
-          {calm ? '효과 켜기' : '내용만 보기'}
-        </button>
         <a href="#contact" className="chip chip--solid" data-interactive>
           연락하기
         </a>
@@ -118,9 +112,6 @@ export default function Header({ page = 'home' }) {
             </li>
           ))}
         </ol>
-        <button type="button" className="chip menu__calm" aria-pressed={calm} onClick={() => setCalm(!calm)} data-interactive>
-          {calm ? '효과 다시 켜기' : '내용만 보기 (움직임 끄기)'}
-        </button>
       </nav>
     </header>
   );

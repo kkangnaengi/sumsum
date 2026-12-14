@@ -69,6 +69,8 @@ export default function Cursor() {
 
     // 가장 가까운 자석 버튼 찾기 (화면에 보이는 것만)
     const findMagnet = () => {
+      // 다크 모드 토글 위(바로 옆 연락하기 버튼이 끌려오지 않게)에서는 자석을 끔
+      if (hoverEl?.closest?.('.theme-toggle')) return null;
       let best = null;
       let bestDist = Infinity;
       document.querySelectorAll(MAGNET).forEach((el) => {

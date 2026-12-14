@@ -1,5 +1,6 @@
 // About Me 탭 (#about-me): 기본 정보 → 이야기 → 스킬, 모두 여기서 수정
 // 데이터는 PortfolioContext — 고치면 홈 탭에 바로 반영됩니다.
+import { useMemo } from 'react';
 import { Box, Button } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
 import { usePortfolioActions } from '../../context/PortfolioContext.jsx';
@@ -7,10 +8,13 @@ import Section from '../Section.jsx';
 import BasicInfoCard from './BasicInfoCard.jsx';
 import StoryTabs from './StoryTabs.jsx';
 import SkillsBoard from './SkillsBoard.jsx';
-import aboutMeTheme from './theme.js';
+import { createAboutMeTheme } from './theme.js';
+import { useThemeMode } from '../../context/ThemeContext.jsx';
 
 export default function AboutMePage() {
   const { resetAll } = usePortfolioActions();
+  const { mode } = useThemeMode();
+  const aboutMeTheme = useMemo(() => createAboutMeTheme(mode), [mode]);
 
   return (
     <ThemeProvider theme={aboutMeTheme}>

@@ -57,7 +57,7 @@ export default function SkillsBoard() {
             aria-label="스킬 보기 방식"
             sx={{
               '& .MuiToggleButton-root': { px: 2, fontWeight: 700, color: INK_SOFT, borderColor: INK, borderWidth: 2 },
-              '& .MuiToggleButton-root.Mui-selected': { bgcolor: '#fff3cc', color: INK },
+              '& .MuiToggleButton-root.Mui-selected': { bgcolor: '#fff3cc', color: '#3a322e' },
             }}
           >
             <ToggleButton value="category" data-interactive>
